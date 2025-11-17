@@ -1,0 +1,27 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "پیام";
+    Layout = "~/Views/Shared/_LayoutPages.cshtml";
+}
+
+
+
+@*<p>
+        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+    </p>*@
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card  @Model.RequestType">
+            <div class="card-header">
+                @Model.Title
+            </div>
+            <div class="card-body">
+                <div class="m-20 ">
+                    @Model.Body
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

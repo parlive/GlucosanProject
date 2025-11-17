@@ -1,0 +1,112 @@
+﻿@model EditUserViewModel
+@{
+    ViewData["Title"] = "EditUser";
+}
+
+<div class="row">
+    <div class="col-sm-4">
+        <div class="card">
+            <div class="card-header">
+                <strong> کاربر </strong>
+                <small>ویرایش</small>
+            </div>
+            <div class="card-body  ">
+                <div class="m-20 ">
+                    <form asp-controller="ManageUser" asp-action="EditUser" method="post">
+                        <div asp-validation-summary="ModelOnly"></div>
+
+                        <div class="form-group">
+                            <label asp-for="OrganizationID" class="control-label"></label>
+                            <select id="Masterlist" asp-for="OrganizationID" class="form-control" asp-items="ViewBag.OrganizationID"></select>
+                            <span asp-validation-for="OrganizationID" class="text-danger"></span>
+
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="UnitID" class="control-label"></label>
+                            <select id="Unitlist" asp-for="UnitID" class="form-control" asp-items="ViewBag.UnitID"></select>
+                            <span asp-validation-for="UnitID" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="UserDegrees" class="control-label"></label>
+                            <select asp-for="UserDegrees" class="form-control" asp-items="Html.GetEnumSelectList<Glucosan.Core.Enum.UserDegree>()"></select>
+                            <span asp-validation-for="UserDegrees" class="text-danger"></span>
+                        </div>
+                        <div class="input-group m-b-1">
+                            <span class="input-group-addon">
+                                <i class="feather icon-user"></i>
+                            </span>
+                            <input asp-for="FullName" type="text" class="form-control" placeholder="@Html.DisplayNameFor(model => model.FullName)">
+                        </div>
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+
+                        <div class="input-group m-b-1">
+                            <span class="input-group-addon">
+                                <i class="feather icon-user"></i>
+                            </span>
+                            <input asp-for="Mobile" type="text" class="form-control" placeholder="@Html.DisplayNameFor(model => model.Mobile)">
+                        </div>
+                        <span asp-validation-for="Mobile" class="text-danger"></span>
+
+                        <div class="input-group m-b-1">
+                            <span class="input-group-addon">
+                                <i class="feather icon-user"></i>
+                            </span>
+                            <input asp-for="InternalTell" type="text" class="form-control" placeholder="@Html.DisplayNameFor(model => model.InternalTell)">
+                        </div>
+                        <span asp-validation-for="InternalTell" class="text-danger"></span>
+
+
+                        <div class="input-group m-b-1">
+                            <span class="input-group-addon">
+                                <i class="feather icon-user"></i>
+                            </span>
+                            <input asp-for="UserName" type="text" class="form-control" placeholder="@Html.DisplayNameFor(model => model.UserName)">
+                        </div>
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+
+                        <div class="input-group m-b-1">
+                            <span class="input-group-addon">@@</span>
+                            <input type="text" asp-for="Email" class="form-control" placeholder="@Html.DisplayNameFor(model => model.Email)">
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+
+
+                        <input type="hidden" asp-for="Id" />
+                        <button class="btn btn-primary" type="submit">Submit</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+@section Scripts
+{
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+
+<script type="text/javascript">
+        //Insert default item "Select" in dropdownlist on load
+        //$(document).ready(function () {
+        //    var items = "<option value='0'>Select</option>";
+        //    $("#citylist").html(items);
+        //});
+
+        //Bind City dropdownlist
+        $("#Masterlist").change(function () {
+            var masterId = $("#Masterlist").val();
+            var url = '@Url.Action("GetUnitList", "ManageUser")';
+
+            $.getJSON(url, { Id: masterId }, function (data) {
+                var item = "";
+                $("#Unitlist").empty();
+                $.each(data, function (i, city) {
+                    item += '<option value="' + city.value + '">' + city.text + '</option>'
+                });
+                $("#Unitlist").html(item);
+            });
+        });
+</script>
+}
+
+

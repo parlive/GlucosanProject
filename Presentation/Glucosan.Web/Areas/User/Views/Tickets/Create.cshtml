@@ -1,0 +1,153 @@
+﻿@model TicketCreateEditViewModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+
+<form asp-action="Create">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card card-default">
+
+                <div class="card-header bg-success ">
+
+                    <h5 class=" m-b-0 text-white">
+                        ثبت درخواست جدید
+                    </h5>
+
+                </div>
+                <div class="card-body ">
+                    <div class="row">
+
+                        <div class="form-group mr-3">
+                            <p class=" m-0 p-0 fa-pull-left wid-150">
+                                <select asp-for="TicketPriorities" class="mr-2 mt-3 form-control-range  "
+                                        asp-items="Html.GetEnumSelectList<Glucosan.Core.Enum.TicketPriority>()">
+                                    <option></option>
+
+                                </select>
+                            </p>
+                            <p class=" m-0 p-0 fa-pull-left">
+                                <label asp-for="TicketPriorities" class="control-label mt-4  "></label>
+                            </p>
+                            <p class=" m-0 p-0  ">
+                                <span asp-validation-for="TicketPriorities" class="text-danger"></span>
+                            </p>
+
+                        </div>
+
+                        <div class="form-group mr-5">
+                            <p class=" m-0 p-0 fa-pull-left wid-150">
+                                <select asp-for="ReceivedUnitId" class="mr-2 mt-3 form-control-range  " asp-items="ViewBag.ReceivedUnitId"></select>
+                            </p>
+                            <p class=" m-0 p-0 fa-pull-left">
+                                <label asp-for="ReceivedUnitId" class="control-label mt-4  "></label>
+                            </p>
+                            <p class=" m-0 p-0  ">
+                                <span asp-validation-for="ReceivedUnitId" class="text-danger"></span>
+                            </p>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="card  bg-light " style="min-height: 200px;">
+
+                                <div class="card-body">
+                                    <h5>
+                                        @Html.DisplayNameFor(model => model.TicketTypes)
+                                    </h5>
+                                    <hr>
+                                    <div id="typelist">
+                                        @for (int i = 0; i < Model.TicketTypes.Count; i++)
+                                        {
+
+                                            <div class="custom-control custom-checkbox p-2 mr-3 ml-3 pull-right">
+                                                <input class="custom-control-input" id="customCheck_@i" type="checkbox" data="@Model.TicketTypes[i].Id" asp-for="@Model.TicketTypes[i].Selected" />
+                                                <label class="custom-control-label " for="customCheck_@i">@Model.TicketTypes[i].TypeTitle</label>
+                                                <input type="hidden" asp-for="@Model.TicketTypes[i].Id" />
+                                            </div>
+
+                                        }
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="card  alert-success " style="min-height: 200px;">
+                                <div class="card-body ">
+                                    <h5 class="alert-heading">
+                                        @Html.DisplayNameFor(model => model.Body)
+                                    </h5>
+                                    <hr>
+                                    <p class="m-3">
+                                        <textarea asp-for="Body" class="form-control hei-100" placeholder="لطفا متن درخواست را وارد نمائید"></textarea>
+                                        <span asp-validation-for="Body" class="text-danger"></span>
+                                    </p>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="card-footer bg-light text-left ">
+
+                    <div class="col-sm-3 pull-left">
+                        <div class="form-group">
+                            <input type="submit" value="ثبت درخواست" class="btn btn-success " />|
+                            <a asp-action="Index" asp-route-id="OutBox">بازگشت</a>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+</form>
+
+@section Scripts
+{
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+
+
+
+<script type="text/javascript">
+        //Insert default item "Select" in dropdownlist on load
+        //$(document).ready(function () {
+        //    var items = "<option value='0'>Select</option>";
+        //    $("#citylist").html(items);
+        //});
+
+        //Bind City dropdownlist
+    $("#ReceivedUnitId").change(function () {
+        var masterId = $("#ReceivedUnitId").val();
+        var url = '@Url.Action("GetListByUnitId", "Tickets")';
+
+        $.getJSON(url, { Id: masterId }, function (data) {
+            var item = "";
+            $("#typelist").empty();
+            $.each(data, function (i, city) {
+                item += '<div class="custom-control custom-checkbox p-2 mr-3 ml-3 pull-right">'
+                item += '<input class="custom-control-input" id="customCheck_' + i + '" type="checkbox" data="' + city.value + '" data-val="true" data-val-required="The Selected field is required." name="TicketTypes[' + i + '].Selected" value="true">'
+                item += ' <label class="custom-control-label " for="customCheck_' + i + '">' + city.text + '</label>'
+                item += '<input type="hidden" data-val="true" data-val-required="The شناسه field is required." id="TicketTypes_' + i + '__Id" name="TicketTypes[' + i + '].Id" value="' + city.value + '">'
+                item += '</div>'
+
+                $("#typelist").html(item);
+            });
+        });
+    });
+</script>
+}

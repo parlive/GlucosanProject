@@ -1,0 +1,76 @@
+﻿@model IEnumerable<Glucosan.Core.ViewModels.AccountViewModels.EditUserViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <strong> کاربران </strong>
+                <small>مدیریت کاربران </small>
+            </div>
+            <div class="card-body  ">
+                <div class="m-20 ">
+                    <p>
+                        <a class=" btn btn-success" asp-action="AddUser">ثبت کاربر جدید</a>
+                    </p>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.FullName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.UserName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.UserDegrees)
+                                </th>
+                               
+                                <th>
+                                    @Html.DisplayNameFor(model => model.UnitName)
+                                </th>
+
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.FullName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.UserName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.UserDegrees)
+                                    </td>
+                                  
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.UnitName)
+                                    </td>
+
+                                    <td>
+                                        <form asp-area="Admin" asp-controller="ManageUser" asp-action="DeleteUser" asp-route-id="@item.Id" method="post">
+                                            <a class="btn btn-sm btn-outline-primary" asp-area="Admin" asp-controller="DynamicRole" asp-action="EditUserAccess" asp-route-id="@item.Id">دسترسی ها</a> |
+                                            <a class="btn btn-sm btn-outline-warning" asp-area="Admin" asp-controller="ManageUser" asp-action="EditUser" asp-route-id="@item.Id">ویرایش</a> |
+                                            <a class="btn btn-sm btn-outline-secondary" asp-area="Admin" asp-controller="ManageUser" asp-action="SetPassword" asp-route-id="@item.Id">تغییر گذرواژه</a>|
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">حذف</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+

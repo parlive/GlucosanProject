@@ -1,0 +1,12 @@
+﻿@model Glucosan.Core.ViewModels.AccountViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "ورود";
+    Layout = "~/Views/Shared/_LayoutPages.cshtml";
+}
+<partial name="_Login" />
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

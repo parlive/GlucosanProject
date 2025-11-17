@@ -1,0 +1,71 @@
+﻿@model Glucosan.Core.ViewModels.TicketViewModels.TicketUnitItemViewModel
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<GLUser> UserManager
+
+@{ 
+    bool IS_ItemManage = false;
+    var user = await UserManager.FindByIdAsync(UserManager.GetUserId(User));
+
+    if ((Model.TicketUnitItem.Tickets.TicketStatuses == TicketStatus.Pendding) && (user.UnitID == Model.TicketUnitItem.Tickets.ReceivedUnitId))
+        IS_ItemManage = true;
+    else
+        IS_ItemManage = false;
+}
+@if ((Model.TicketUnitItemList.Count!=0)|| IS_ItemManage)
+{
+
+<div class="card-body">
+    <h5 class="text-right">تجهیرات</h5>
+    <hr />
+    <blockquote class="blockquote mb-0 ">
+        @if (IS_ItemManage)
+        {
+            <div class="row">
+
+                <form class="form-inline" asp-area="User" asp-controller="TicketUnitItems" asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <input type="hidden" asp-for="TicketUnitItem.TicketId" />
+
+                    <div class="form-group mb-2 col-7">
+                        <select asp-for="TicketUnitItem.UnitItemId" class="form-control" asp-items="ViewBag.UnitItemId"></select>
+
+                    </div>
+                    <div class="form-group mb-2 col-2">
+                        <input asp-for="TicketUnitItem.ItemCountUse" class="form-control w-100" placeholder="تعداد" />
+                    </div>
+                    <div class="form-group ">
+                        <button type="submit" class="btn btn-sm  btn-primary  ">ثبت </button>
+                    </div>
+                    <span asp-validation-for="TicketUnitItem.UnitItemId" class="text-danger f-12"></span>
+                    <span asp-validation-for="TicketUnitItem.ItemCountUse" class="text-danger f-12"></span>
+
+                </form>
+
+            </div>
+        }
+        @foreach (var item in Model.TicketUnitItemList)
+        {
+            <footer class="blockquote-footer">
+                <small class="text-muted">
+                    @if (IS_ItemManage)
+                    {
+                        <cite title="حذف @Html.DisplayFor(modelItem => item.UnitItem.ItemTitle)">
+                            <a class="feather icon-delete text-danger"
+                               asp-area="User" asp-controller="TicketUnitItems"
+                               asp-action="Delete" asp-route-id="@item.Id"></a>
+                        </cite>
+                    }
+                 <b> [@(Html.DisplayFor(modelItem => item.ItemCountUse))عدد]</b>
+                    @Html.DisplayFor(modelItem => item.UnitItem.ItemTitle)
+
+
+
+                </small>
+            </footer>
+        }
+
+    </blockquote>
+</div>
+
+    }

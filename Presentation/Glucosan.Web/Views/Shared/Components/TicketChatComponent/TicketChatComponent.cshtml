@@ -1,0 +1,148 @@
+﻿@model TicketChatViewModel
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<GLUser> UserManager
+<div class="card chat-card">
+    <div class="card-header bg-light">
+        <h5 >
+            پیام ها
+        </h5>
+        <div class="card-header-right">
+            <div class="btn-group card-option">
+                <button type="button" class="btn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="feather icon-more-horizontal"></i>
+                </button>
+                <ul class="list-unstyled card-option dropdown-menu dropdown-menu-right">
+                    <li class="dropdown-item full-card"><a href="#!"><span><i class="feather icon-maximize"></i> maximize</span><span style="display:none"><i class="feather icon-minimize"></i> Restore</span></a></li>
+                    <li class="dropdown-item minimize-card"><a href="#!"><span><i class="feather icon-minus"></i> collapse</span><span style="display:none"><i class="feather icon-plus"></i> expand</span></a></li>
+                    <li class="dropdown-item reload-card"><a href="#!"><i class="feather icon-refresh-cw"></i> reload</a></li>
+                    <li class="dropdown-item close-card"><a href="#!"><i class="feather icon-trash"></i> remove</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="card-body ">
+         <div class="form-group m-t-15">
+            @{var user = await UserManager.FindByIdAsync(UserManager.GetUserId(User));
+                @if (( (Model.TicketStatuses != Glucosan.Core.Enum.TicketStatus.Closed)) || User.IsInRole("Admin"))
+                {
+                    <form asp-action="SendMessage" asp-controller="Tickets" asp-area="User">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-group m-t-15">
+                            <label class="floating-label" for="TicketMessages"> متن پیام</label>
+                            <input type="text" class="form-control" value="" asp-for="TicketMessages" placeholder="لطفا متن پیام خود را وارد نمائید">
+                            <input type="hidden" asp-for="TicketId" />
+
+                            <div class="form-icon">
+                                <button type="submit" class="btn btn-primary btn-icon">
+                                    <i class="feather icon-message-circle"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                }
+            }
+
+
+        </div>
+         <div class="overflow-auto hei-300">
+             @if (Model.TicketMessages.Count > 0)
+             {
+                 @foreach (var item in Model.TicketMessages)
+                 {
+                     switch (item.TicketMessageTypes)
+                     {
+                         case Glucosan.Core.Enum.TicketMessageType.Receiver:
+                             <div class="row m-0 received-chat">
+
+                                 <div class="col text-left">
+                                     <div class="msg">
+                                         <p class="m-b-0 f-16">@item.TextMessage</p>
+                                         <p class="text-muted m-b-0"><i class="fa fa-clock-o m-r-10"></i>@Glucosan.Common.Extensions.DateTimeExtensions.ToPersianDateTime(item.AddedDate)</p>
+
+                                     </div>
+                                 </div>
+                                 <div class="col-auto p-r-0">
+                                     <b>@item.TicketMessageGLUsers.FullName</b>
+                                     <img src="~/images/user/avatar.jpg" alt="user image" class="img-radius wid-40">
+                                 </div>
+                             </div>
+                             break;
+
+                         case Glucosan.Core.Enum.TicketMessageType.Sender:
+                             <div class="row m-0 send-chat">
+                                 <div class="col-auto p-l-0">
+                                     <img src="~/images/user/avatar.jpg" alt="user image" class="img-radius wid-40">
+                                     <b>@item.TicketMessageGLUsers.FullName</b>
+                                 </div>
+                                 <div class="col">
+                                     <div class="msg">
+                                         <p class="m-b-0 f-16">@item.TextMessage</p>
+                                         <p class=" m-b-0 text-dark f-12"><i class="fa fa-clock-o m-r-10"></i>@Glucosan.Common.Extensions.DateTimeExtensions.ToPersianDateTime(item.AddedDate)</p>
+
+                                     </div>
+                                 </div>
+                             </div>
+                             break;
+
+                         case Glucosan.Core.Enum.TicketMessageType.ChangeBySender:
+                             <div class="row m-0 ">
+
+                                 <div class="col text-left">
+                                     <div class="msg">
+                                         <div class="alert alert-info" role="alert">
+                                             <b> @item.TextMessage</b>
+                                             <p class="text-muted  m-b-0"><i class="fa fa-clock-o m-r-10"></i>@Glucosan.Common.Extensions.DateTimeExtensions.ToPersianDateTime(item.AddedDate)</p>
+
+                                         </div>
+                                     </div>
+                                 </div>
+                                 <div class="col-auto p-r-0">
+                                     <b>@item.TicketMessageGLUsers.FullName</b>
+                                     <img src="~/images/user/avatar.jpg" alt="user image" class="img-radius wid-40">
+                                 </div>
+                             </div>
+                             break;
+
+                         case Glucosan.Core.Enum.TicketMessageType.ChangeByReceiver:
+                             @*@{ 
+                                 var userAdmin = await UserManager.FindByIdAsync(Model.TicketMessages[item.Id].TicketMessageGLUserId);
+                                 
+                                 if (User.IsInRole("Admin"))
+                             }*@
+                             <div class="row m-0 ">
+                                 <div class="col-auto p-l-0">
+                                     <img src="~/images/user/avatar.jpg" alt="user image" class="img-radius wid-40">
+                                     <b>@item.TicketMessageGLUsers.FullName</b>
+                                 </div>
+                                 <div class="col">
+                                     <div class="msg">
+                                         <p class="m-b-0"></p>
+                                         <div class="alert alert-info" role="alert">
+                                             <b> @item.TextMessage</b>
+                                             <p class="text-muted  m-b-0 ">
+                                                 <i class="fa fa-clock-o m-r-10"></i>
+                                                 @Glucosan.Common.Extensions.DateTimeExtensions.ToPersianDateTime(item.AddedDate)
+                                             </p>
+                                         </div>
+                                     </div>
+
+                                 </div>
+                             </div>
+                             break;
+                     }
+
+
+                 }
+             }
+             else
+             {
+                 <div class="alert alert-secondary alert-dismissible fade show text-center" role="alert">
+                     پیامی ثبت نشده است
+                 </div>
+             }
+         </div>
+       
+       
+    </div>
+</div>

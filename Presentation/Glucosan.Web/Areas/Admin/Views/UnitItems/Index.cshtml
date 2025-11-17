@@ -1,0 +1,111 @@
+﻿@model Glucosan.Core.ViewModels.TicketViewModels.UnitItemViewModel
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <strong> واحد  @Model.UnitItem.Units.UnitName  </strong>
+              
+                <strong class="pull-left">
+                    <a asp-action="Index" asp-controller="Units" asp-area="Admin">بازگشت</a>
+                </strong>
+            </div>
+            <div class="card-body  ">
+                <div class="m-20 ">
+                    <div class="row">
+
+                        <form class="form-inline mb-4" asp-action="Create">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                            <input type="hidden" asp-for="UnitItem.UnitId" />
+
+                            <div class="form-group  col-3 mb-3 mr-3">
+                                <label asp-for="UnitItem.ItemTitle" class="control-label"></label>
+                                <input asp-for="UnitItem.ItemTitle" class="form-control" />
+
+                                <span asp-validation-for="UnitItem.ItemTitle" class="text-danger"></span>
+
+                            </div>
+                            <div class="form-group  col-3 mb-3 mr-3">
+                                <label asp-for="UnitItem.ItemCountAll" class="control-label"></label>
+                                <input asp-for="UnitItem.ItemCountAll" class="form-control" />
+                                <span asp-validation-for="UnitItem.ItemCountAll" class="text-danger"></span>
+
+                            </div>
+                            <div class="form-group  col-3 mr-3">
+                                <button type="submit" class="btn btn-sm  btn-primary  ">ثبت اطلاعات </button>
+                            </div>
+                            <br />
+                            <br />
+
+                        </form>
+
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.UnitItem.ItemTitle)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.UnitItem.ItemCountAll)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.UnitItem.AddedDate)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.UnitItem.ModifiedDate)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.UnitItem.IPAddress)
+                                </th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.UnitItemsList)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ItemTitle)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ItemCountAll)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.AddedDate)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ModifiedDate)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.IPAddress)
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-warning btn-sm " asp-action="Edit" asp-route-id="@item.Id">ویرایش</a>
+                                        <a class="btn btn-danger btn-sm " asp-action="Delete" asp-route-id="@item.Id">حذف</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

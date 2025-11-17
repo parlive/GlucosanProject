@@ -1,0 +1,79 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject UserManager<GLUser> UserManager
+@{
+
+    var user = await UserManager.FindByIdAsync(UserManager.GetUserId(User));
+    string IndexType = "";
+    if (User.IsInRole("Admin"))
+    {
+        IndexType = "all";
+    }
+    else
+    {
+        if (user.UnitID == 1)
+            IndexType = "Inbox";
+        else
+            IndexType = "OutBox";
+    }
+    for (int i = 1; i < 7; i++)
+    {
+        string TicketStatusName = "";
+        string CssClass = "";
+        string _TicketStatusResult = "";
+        switch (i)
+        {
+            case 1:
+                TicketStatusName = Glucosan.Common.EnumHelper<Glucosan.Core.Enum.TicketStatus>.GetDisplayValue(Glucosan.Core.Enum.TicketStatus.Submited);
+                CssClass = "btn-light";
+                break;
+
+            case 2:
+                TicketStatusName = Glucosan.Common.EnumHelper<Glucosan.Core.Enum.TicketStatus>.GetDisplayValue(Glucosan.Core.Enum.TicketStatus.Pendding);
+                CssClass = "btn-outline-primary";
+                break;
+            case 3:
+                TicketStatusName = Glucosan.Common.EnumHelper<Glucosan.Core.Enum.TicketStatus>.GetDisplayValue(Glucosan.Core.Enum.TicketStatus.Suspended);
+                CssClass = "btn-outline-warning";
+                break;
+            case 4:
+                TicketStatusName = Glucosan.Common.EnumHelper<Glucosan.Core.Enum.TicketStatus>.GetDisplayValue(Glucosan.Core.Enum.TicketStatus.Done);
+                CssClass = "btn-outline-success";
+                break;
+            case 5:
+                TicketStatusName = Glucosan.Common.EnumHelper<Glucosan.Core.Enum.TicketStatus>.GetDisplayValue(Glucosan.Core.Enum.TicketStatus.Cancel);
+                CssClass = "btn-outline-danger";
+                break;
+            case 6:
+                TicketStatusName = "همه";
+                CssClass = "btn-outline-secondary";
+                break;
+
+        }
+        _TicketStatusResult = "TicketStatuses#" + i;
+        if (i == 6) _TicketStatusResult = "";
+
+
+            <a asp-action="Index" asp-route-id="@IndexType" asp-route-SearchString="@_TicketStatusResult"
+               class="btn @CssClass   btn-sm has-ripple">
+                <i class="feather mr-2 icon-filter"></i>
+                <b>
+                    @TicketStatusName
+                </b>
+            </a>
+
+            @*<a asp-action="Index" asp-route-id="@IndexType" asp-route-SearchString="@("TicketStatuses#"+i)"
+               class="btn btn-primary btn-sm has-ripple">
+                <i class="feather mr-2 icon-eye"></i>
+                <b>
+                    @{
+                        Glucosan.Core.Enum.TicketStatus ticketStatus = (Glucosan.Core.Enum.TicketStatus)i;
+        string s= Glucosan.Common.EnumHelper<Glucosan.Core.Enum.TicketStatus>.GetDisplayValue((ticketStatus));
+
+    }
+                </b>
+            </a>*@
+        }
+
+    }
+
+

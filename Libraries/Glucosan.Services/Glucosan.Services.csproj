@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net5.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Glucosan.Core\Glucosan.Core.csproj" />
+    <ProjectReference Include="..\Glucosan.Data\Glucosan.Data.csproj" />
+  </ItemGroup>
+
+</Project>

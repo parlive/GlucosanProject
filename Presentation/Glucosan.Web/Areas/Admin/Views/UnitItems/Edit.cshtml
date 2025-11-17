@@ -1,0 +1,58 @@
+﻿@model Glucosan.Core.Domain.UnitItem
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <strong>   @Model.ItemTitle </strong>
+                <small>مدیریت تجهیزات </small>
+                <strong class="pull-left">
+                    <a asp-action="Index" asp-route-id="@Model.UnitId">بازگشت</a>
+
+                </strong>
+            </div>
+            <div class="card-body  ">
+                <div class="m-20 ">
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <form asp-action="Edit">
+                                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                <div class="form-group">
+                                    <label asp-for="ItemTitle" class="control-label"></label>
+                                    <input asp-for="ItemTitle" class="form-control" />
+                                    <span asp-validation-for="ItemTitle" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="ItemCountAll" class="control-label"></label>
+                                    <input asp-for="ItemCountAll" class="form-control" />
+                                    <span asp-validation-for="ItemCountAll" class="text-danger"></span>
+                                </div>
+                                <input type="hidden" asp-for="Id" />
+                                <input type="hidden" asp-for="UnitId" />
+                                <input type="hidden" asp-for="AddedDate" />
+                                <div class="form-group">
+                                    <input type="submit" value="Save" class="btn btn-primary" />
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

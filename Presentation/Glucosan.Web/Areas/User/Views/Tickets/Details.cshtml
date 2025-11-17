@@ -1,0 +1,468 @@
+﻿@model TicketDetailsViewModel
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<GLUser> UserManager
+@{
+    ViewData["Title"] = "Details";
+}
+
+@{
+    bool IS_Editable = false;
+
+    if ((Model.TicketStatuses == TicketStatus.Submited) && (UserManager.GetUserId(User) == Model.SenderGLUserId) && (TimeSpanExtensions.CheckDuration(Model.AddedDate, 1)))
+        IS_Editable = true;
+    else
+        IS_Editable = false;
+}
+
+
+
+<div class="row">
+
+    <div class="col-md-12">
+        <!-- page statustic card start -->
+        <div class="row">
+            <div class="col-sm-3">
+                <div class="card">
+                    <div class="card-header bg-twitter">
+                        <div class="row align-items-center">
+                            <div class="col-9">
+                                <h5 class="text-white m-b-0">
+                                    @Html.DisplayNameFor(model => model.SenderGLUserFullName)
+                                </h5>
+                            </div>
+                            <div class="col-3 text-right">
+                                <i class="feather icon-user text-white f-16"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col">
+                                <h4 class="text-twitter text-center">
+                                    @Html.DisplayFor(model => model.SenderGLUserFullName)
+                                </h4>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="card">
+                    <div class="card-header bg-twitter">
+                        <div class="row align-items-center">
+                            <div class="col-9">
+                                <h5 class="text-white m-b-0">
+                                    @Html.DisplayNameFor(model => model.SenderGLUserUnitName)
+                                </h5>
+                            </div>
+                            <div class="col-3 text-right">
+                                <i class="feather icon-folder text-white f-16"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col">
+                                <h4 class="text-twitter text-center">
+                                    @Html.DisplayFor(model => model.SenderGLUserUnitName)
+                                </h4>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="card">
+                    <div class="card-header bg-twitter">
+                        <div class="row align-items-center">
+                            <div class="col-9">
+                                <h5 class="text-white m-b-0">
+                                    @Html.DisplayNameFor(model => model.TicketPriorities)
+                                </h5>
+                            </div>
+                            <div class="col-3 text-right">
+                                <i class="feather icon-trending-up text-white f-16"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col">
+                                <h4 class="text-twitter text-center">
+                                    @Html.DisplayFor(model => model.TicketPriorities)
+                                </h4>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-sm-3">
+
+                <div class="card">
+                    <div class="card-header  bg-@TicketHelper.TicketStatusTheme(Model.TicketStatuses) ">
+                        <div class="row align-items-center">
+                            <div class="col-9">
+                                <h5 class="text-white m-b-0">
+                                    @Html.DisplayNameFor(model => model.TicketStatuses)
+                                </h5>
+                            </div>
+                            <div class="col-3 text-right">
+                                <i class="feather icon-bell text-white f-16"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col">
+                                <h4 class="text-center text-@Glucosan.Common.Extensions.TicketHelper.TicketStatusTheme(Model.TicketStatuses)">
+                                    @Html.DisplayFor(model => model.TicketStatuses)
+                                </h4>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- page statustic card end -->
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        @{
+
+            if (IS_Editable)
+            {
+
+
+                <div class="card card-default">
+                    <form asp-action="Edit">
+                        <div class="card-header bg-success ">
+
+                            <h5 class=" m-b-0 text-white">
+                                ویرایش درخواست شماره @Model.Id
+                            </h5>
+                            <p class=" m-0 p-0 fa-pull-left text-facebook f-12">
+                                @Html.DisplayNameFor(model => model.AddedDate)
+                                @Glucosan.Common.Extensions.DateTimeExtensions.ToPersianDateTime(Model.AddedDate)
+
+                                @{if (Model.ModifiedDate != null)
+                                    {
+                                        @Html.DisplayNameFor(model => model.ModifiedDate)
+                                        @Glucosan.Common.Extensions.DateTimeExtensions.ToPersianDateTime(Model.ModifiedDate)
+
+                                    }
+                                }
+                                <i class="fa fa-clock-o pull-right font-lg"></i>
+                            </p>
+
+
+                        </div>
+                        <div class="card-body ">
+                            <div class="row">
+                                <div class="form-group mr-3">
+
+                                    <p class=" m-0 p-0 fa-pull-left wid-150">
+                                        <select asp-for="TicketPriorities" class="mr-2 mt-3 form-control-range  " asp-items="Html.GetEnumSelectList<Glucosan.Core.Enum.TicketPriority>()"></select>
+                                    </p>
+                                    <p class=" m-0 p-0 fa-pull-left">
+                                        <label asp-for="TicketPriorities" class="control-label mt-4  "></label>
+                                    </p>
+                                    <p class=" m-0 p-0 fa-pull-left  ">
+                                        <span asp-validation-for="TicketPriorities" class="text-danger"></span>
+                                    </p>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="card  bg-light mb-0" style="min-height: 200px;">
+
+                                        <div class="card-body">
+                                            <h5>
+                                                @Html.DisplayNameFor(model => model.TicketTypes)
+                                            </h5>
+                                            <hr>
+
+                                            @for (int i = 0; i < Model.TicketTypes.Count; i++)
+                                            {
+
+                                                <div class="custom-control custom-checkbox p-2 mr-3 ml-3 pull-right">
+                                                    <input class="custom-control-input" id="customCheckEdit_@i" type="checkbox" data="@Model.TicketTypes[i].Id" asp-for="@Model.TicketTypes[i].Selected" />
+                                                    <label class="custom-control-label " for="customCheckEdit_@i">@Model.TicketTypes[i].TypeTitle</label>
+                                                    <input type="hidden" asp-for="@Model.TicketTypes[i].Id" />
+                                                </div>
+
+                                            }
+                                        </div>
+                                        <div class="card-footer bg-light text-left ">
+
+                                            <div>
+                                                @(await Component.InvokeAsync("TicketUnitItemComponent", Model.Id))
+                                            </div>
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="card  alert-success mb-0 " style="min-height: 200px;" >
+                                        <div class="card-body ">
+                                            <h5 class="alert-heading">
+                                                @Html.DisplayNameFor(model => model.Body)
+                                            </h5>
+                                            <hr>
+                                            <p class="m-3">
+                                                <textarea asp-for="Body" class="form-control hei-100" placeholder="لطفا متن درخواست را وارد نمائید"></textarea>
+                                                <span asp-validation-for="Body" class="text-danger"></span>
+                                            </p>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                            
+
+                        </div>
+                        <div class="card-footer bg-light text-left ">
+                            <p class="fa-pull-right m-0 p-0">
+                                <a asp-action="IndexToRedirect" asp-route-tid="@Model.Id" class="btn btn-secondary btn-sm">
+                                    <i class="feather icon-chevron-right text-white f-16"></i>
+                                    بازگشت
+                                </a>
+                                <div class="pull-right">
+                                    <input type="hidden" asp-for="Id" />
+                                    <input type="submit" value="ویرایش درخواست" class="btn btn-sm btn-warning " />
+                                </div>
+                            </p>
+
+
+
+
+
+
+                        </div>
+                    </form>
+
+                            @(await Component.InvokeAsync("TicketStatusComponent", Model.Id))
+
+
+                </div>
+
+            }
+            else
+            {
+                <div class="card card-default">
+
+                    <div class="card-header bg-success ">
+
+                        <h5 class=" m-b-0 text-white">
+                            درخواست شماره @Model.Id
+                        </h5>
+                        <p class=" m-0 p-0 fa-pull-left text-facebook f-12">
+                            @Html.DisplayNameFor(model => model.AddedDate)
+                            @Glucosan.Common.Extensions.DateTimeExtensions.ToPersianDateTime(Model.AddedDate)
+
+                            @{if (Model.ModifiedDate != null)
+                                {
+                                    @Html.DisplayNameFor(model => model.ModifiedDate)
+                                    @Glucosan.Common.Extensions.DateTimeExtensions.ToPersianDateTime(Model.ModifiedDate)
+
+                                }
+                            }
+                            <i class="fa fa-clock-o pull-right font-lg"></i>
+                        </p>
+                    </div>
+                    <div class="card-body ">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="card  bg-light text-white  ">
+
+                                    <div class="card-body">
+                                        <h5>
+                                            @Html.DisplayNameFor(model => model.TicketTypes)
+                                        </h5>
+                                        <hr>
+
+                                        @for (int i = 0; i < Model.TicketTypes.Count; i++)
+                                        {
+
+                                            <div class="custom-control custom-checkbox p-2 mr-3 ml-3 pull-right">
+                                                <input class="custom-control-input" disabled="" id="customCheck1" type="checkbox" data="@Model.TicketTypes[i].Id" asp-for="@Model.TicketTypes[i].Selected" />
+                                                <label class="custom-control-label " for="customCheck1">@Model.TicketTypes[i].TypeTitle</label>
+                                                <input type="hidden" asp-for="@Model.TicketTypes[i].Id" />
+                                            </div>
+
+                                        }
+                                    </div>
+                                            @(await Component.InvokeAsync("TicketUnitItemComponent", Model.Id))
+
+                                </div>
+
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="card  alert-success " style="min-height: 166px;">
+                                    <div class="card-body ">
+                                        <h5 class="alert-heading">
+                                            @Html.DisplayNameFor(model => model.Body)
+                                        </h5>
+                                        <hr>
+                                        <p class="m-3">
+                                            @Html.DisplayFor(model => model.Body)
+                                        </p>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="card-footer bg-light text-left">
+                        <p class="fa-pull-right m-0 p-0">
+                            <a asp-action="IndexToRedirect" asp-route-tid="@Model.Id" class="btn btn-secondary btn-sm">
+                                <i class="feather icon-chevron-right text-white f-16"></i>
+                                بازگشت
+                            </a>
+                        </p>
+
+
+
+                        <div>
+                            @(await Component.InvokeAsync("TicketStatusComponent", Model.Id))
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+            }
+
+
+
+
+
+
+        }
+
+
+
+
+
+
+
+        @(await Component.InvokeAsync("TicketChatComponent", Model.Id))
+
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="card-footer">
+                <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#dangerModal">
+                    حذف درخواست
+                </button>
+            </div>
+        }
+    </div>
+
+
+</div>
+<div class="modal fade" id="dangerModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-danger" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">حذف درخواست</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>آیا از حذف کامل این درخواست اطمینان دارید؟</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">بازگشت</button>
+                <form asp-area="User" asp-controller="Tickets" asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <input type="submit" value="حذف درخواست" class="btn btn-danger" />
+                </form>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+
+@section Scripts
+{
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        $('.btnModal').on('click', function (e) {
+            //e.preventDefault();
+            var id = $(this).data('id');
+            var ticketstatus = $(this).data('ticketstatus');
+
+            $('#ticketId').val(id);
+            $('#ticketStatus').val(ticketstatus);
+
+            var result = "";
+            var StatusName = "";
+            switch (ticketstatus) {
+                case 1:
+                    result = "btn btn-primary";
+                    StatusName = "بازگشت به خوانده نشده";
+                    break;
+                //case 2:
+                //    result = "btn btn-primary";
+                //    StatusName = "بررسی";
+                //    break;
+                case 3:
+                    result = "btn btn-warning";
+                    StatusName = "تعلیق";
+                    break;
+                case 4:
+                    result = "btn btn-success";
+                    StatusName = "انجام";
+                    break;
+                case 5:
+                    result = "btn btn-danger";
+                    StatusName = "لغو";
+                    break;
+                case 6:
+                    result = "btn btn-dark";
+                    StatusName = "بسته";
+                    break;
+            }
+
+            $("#btnSubmit").removeClass();
+            $("#btnSubmit").addClass(result);
+            $(".StatusName").html(StatusName);
+
+
+
+
+            $('#myModal').data('id', id).modal('show');
+        });
+
+                    //$('#btnConfirmYes').click(function () {
+                    //    var id = $('#myModal').data('id');
+                    //    document.location = "../SetStatus/" + id + "?status=5";
+                    //});
+    </script>
+}
+
+
+
+

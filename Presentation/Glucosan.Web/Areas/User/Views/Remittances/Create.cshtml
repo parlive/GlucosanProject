@@ -1,0 +1,75 @@
+﻿@model Glucosan.Core.Domain.Remittance.Remittance
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <!-- [ sample-page ] start -->
+    <div class="col-sm-4">
+        <div class="card">
+
+            <div class="card-header">
+                <h3>ثبت اطلاعات پرسنل</h3>
+
+
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="form-group">
+                        <label asp-for="Number" class="control-label"></label>
+                        <input asp-for="Number" class="form-control" />
+                        <span asp-validation-for="Number" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="PersonalCode" class="control-label"></label>
+                        <input asp-for="PersonalCode" class="form-control" />
+                        <span asp-validation-for="PersonalCode" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="FirstName" class="control-label"></label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="LastName" class="control-label"></label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="NationalCode" class="control-label"></label>
+                        <input asp-for="NationalCode" class="form-control" />
+                        <span asp-validation-for="NationalCode" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ContractType" class="control-label"></label>
+                        <input asp-for="ContractType" class="form-control" />
+                        <span asp-validation-for="ContractType" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="OrganizationUnit" class="control-label"></label>
+                        <input asp-for="OrganizationUnit" class="form-control" />
+                        <span asp-validation-for="OrganizationUnit" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="submit" value="ثبت اطلاعات" class="btn btn-primary" />
+                        |
+                        <a asp-action="Index" asp-route-id="@ViewContext.RouteData.Values["id"]">بازگشت</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- [ sample-page ] end -->
+</div>
+
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

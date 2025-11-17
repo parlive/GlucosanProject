@@ -1,0 +1,256 @@
+﻿@model PaginatedList<Glucosan.Core.Domain.Ticket>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            @if (Model.Count > 0)
+            {
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col">
+                            <form asp-action="Index" method="get">
+                                <div class="form-actions no-color col-5">
+                                    <div class="input-group mb-3">
+
+                                        <input type="text" name="SearchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="جستجو" aria-label="" aria-describedby="basic-addon1">
+                                        <button type="submit" class="btn  btn-icon btn-primary">
+                                            <i class="feather icon-search"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col text-left">
+
+                            <partial name="_TicketStatusFilter" />
+                        </div>
+                    </div>
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>
+                                    @*@Html.DisplayNameFor(model => model.Id)*@
+                                    <a asp-action="Index" asp-route-sortOrder="@ViewData["IdSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">شماره</a>
+
+                                </th>
+                                <th>
+                                    <a asp-action="Index" asp-route-sortOrder="@ViewData["SUnitNameSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                                        واحد فرستنده
+                                    </a>
+                                </th>
+                                <th>
+                                    <a asp-action="Index" asp-route-sortOrder="@ViewData["FullNameSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                                        نام فرستنده
+                                    </a>
+                                </th>
+
+                                <th>
+                                    <a asp-action="Index" asp-route-sortOrder="@ViewData["RUnitNameSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                                        واحد گیرنده
+                                    </a>
+                                </th>
+
+                                <th>
+                                    <a asp-action="Index" asp-route-sortOrder="@ViewData["TicketPrioritiesSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                                        اولویت
+                                    </a>
+                                </th>
+
+                                <th>
+                                    <a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                                        ثبت
+                                    </a>
+                                </th>
+                                <th>
+                                    <a asp-action="Index" asp-route-sortOrder="@ViewData["TicketStatusesSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                                        وضعیت
+                                    </a>
+                                </th>
+
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                string ISNew = "";
+                                switch (item.TicketStatuses)
+                                {
+                                    case Glucosan.Core.Enum.TicketStatus.Submited:
+                                        ISNew = "font-weight-bold";
+                                        break;
+                                    case Glucosan.Core.Enum.TicketStatus.Done:
+                                        ISNew = "table-success";
+                                        break;
+                                    case Glucosan.Core.Enum.TicketStatus.Closed:
+                                        ISNew = "bg-secondary text-white";
+                                        break;
+                                    case Glucosan.Core.Enum.TicketStatus.Suspended:
+                                        ISNew = "table-warning";
+                                        break;
+                                    case Glucosan.Core.Enum.TicketStatus.Cancel:
+                                        ISNew = "table-danger";
+                                        break;
+                                    case Glucosan.Core.Enum.TicketStatus.Pendding:
+                                        ISNew = "table-info";
+                                        break;
+                                }
+
+                                <tr class="@ISNew">
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Id)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.SenderGLUsers.Unit.UnitName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.SenderGLUsers.FullName)
+                                    </td>
+
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.ReceivedUnits.UnitName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.TicketPriorities)
+                                    </td>
+
+                                    <td>
+                                        @DateTimeExtensions.ToPersianInterval(item.AddedDate)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.TicketStatuses)
+                                    </td>
+
+                                    <td>
+                                        <a class="btn btn-info btn-sm " asp-controller="Tickets" asp-action="Details" asp-route-id="@item.Id">مشاهده جزئیات</a>
+                                        @(await Component.InvokeAsync("TicketStatusComponent", item.Id))
+                                    </td>
+
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    @{ var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+                        var nextDisabled = !Model.HasNextPage ? "disabled" : ""; }
+
+                    <nav aria-label="...">
+                        <ul class="pagination">
+                            <li class="page-item @prevDisabled">
+                                <a asp-action="Index"
+                                   asp-route-sortOrder="@ViewData["CurrentSort"]"
+                                   asp-route-pageNumber="@(Model.PageIndex - 1)"
+                                   asp-route-currentFilter="@ViewData["CurrentFilter"]"
+                                   class="page-link ">
+                                    صفحه قبل
+                                </a>
+                            </li>
+                            @*<li class="page-item">
+                                    <a class="page-link" href="#">1</a>
+                                </li>
+                                <li class="page-item active">
+                                    <a class="page-link" href="#">
+                                        2
+                                        <span class="sr-only">(current)</span>
+                                    </a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">3</a>
+                                </li>*@
+                            <li class="page-item @nextDisabled">
+                                <a asp-action="Index"
+                                   asp-route-sortOrder="@ViewData["CurrentSort"]"
+                                   asp-route-pageNumber="@(Model.PageIndex + 1)"
+                                   asp-route-currentFilter="@ViewData["CurrentFilter"]"
+                                   class="page-link">
+                                    صفحه بعد
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            }
+            else
+            {
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col text-center p-15">
+
+                            <b>درخواستی ثبت نشده است</b>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>
+@section Scripts
+{
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+<script>
+    $('.btnModal').on('click', function (e) {
+        //e.preventDefault();
+        var id = $(this).data('id');
+        var ticketstatus = $(this).data('ticketstatus');
+
+        $('#ticketId').val(id);
+        $('#ticketStatus').val(ticketstatus);
+
+        var result = "";
+        var StatusName = "";
+        switch (ticketstatus) {
+            case 1:
+                result = "btn btn-primary";
+                StatusName = "بازگشت به خوانده نشده";
+                break;
+            //case 2:
+            //    result = "btn btn-primary";
+            //    StatusName = "بررسی";
+            //    break;
+            case 3:
+                result = "btn btn-warning";
+                StatusName = "تعلیق";
+                break;
+            case 4:
+                result = "btn btn-success";
+                StatusName = "انجام";
+                break;
+            case 5:
+                result = "btn btn-danger";
+                StatusName = "لغو";
+                break;
+            case 6:
+                result = "btn btn-dark";
+                StatusName = "بسته";
+                break;
+        }
+
+        $("#btnSubmit").removeClass();
+        $("#btnSubmit").addClass(result);
+        $(".StatusName").html(StatusName);
+
+
+
+
+        $('#myModal').data('id', id).modal('show');
+    });
+
+            //$('#btnConfirmYes').click(function () {
+            //    var id = $('#myModal').data('id');
+            //    document.location = "../SetStatus/" + id + "?status=5";
+            //});
+</script>
+
+}
+
+

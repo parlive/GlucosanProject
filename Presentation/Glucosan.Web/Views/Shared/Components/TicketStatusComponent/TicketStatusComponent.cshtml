@@ -1,0 +1,164 @@
+﻿@model TicketStatusViewModel
+
+@if ((Model.UserRole == "Admin") || ((Model.LoginUserUnitId != Model.SenderUnitID) && (Model.LoginUserId != Model.SenderGLUserId) && (Model.LoginUserUnitId == Model.ReceivedUnitId)))
+{
+    if (Model.TicketStatuses == TicketStatus.Pendding)
+    {
+
+
+        <button class="btnModal btn btn-primary btn-sm has-ripple" data-id="@Model.TicketId" data-ticketstatus="@((int)(TicketStatus.Submited))">
+            <i class="feather mr-2 icon-eye"></i>
+            <b>خوانده نشده</b>
+        </button>
+
+    }
+    if (Model.TicketStatuses == TicketStatus.Done)
+    {
+
+        <button class="btnModal btn btn-success btn-sm has-ripple" data-id="@Model.TicketId" data-ticketstatus="@((int)(TicketStatus.Done))">
+            <i class="feather mr-2 icon-check-circle"></i>
+            بازگشت از انجام
+        </button>
+    }
+    else
+    {
+        if (Model.TicketStatuses == TicketStatus.Pendding)
+        {
+            <button class="btnModal btn btn-success btn-sm has-ripple" data-id="@Model.TicketId" data-ticketstatus="@((int)(TicketStatus.Done))">
+                <i class="feather mr-2 icon-check-circle"></i>
+
+                @(EnumHelper<TicketStatus>.GetDisplayValue(TicketStatus.Done))
+            </button>
+
+
+        }
+    }
+
+    if (Model.TicketStatuses == TicketStatus.Suspended)
+    {
+
+        <button class="btnModal btn btn-warning btn-sm has-ripple" data-id="@Model.TicketId" data-ticketstatus="@((int)(TicketStatus.Suspended))">
+            <i class="feather mr-2 icon-pause-circle"></i>
+            بازگشت از تعلیق
+        </button>
+    }
+    else
+    {
+        if (Model.TicketStatuses == TicketStatus.Pendding)
+        {
+
+            <button class="btnModal btn btn-warning btn-sm has-ripple" data-id="@Model.TicketId" data-ticketstatus="@((int)(TicketStatus.Suspended))">
+                <i class="feather mr-2 icon-pause-circle"></i>
+                @(EnumHelper<TicketStatus>.GetDisplayValue(TicketStatus.Suspended))
+            </button>
+        }
+    }
+
+}
+
+@if ((Model.TicketStatuses == TicketStatus.Cancel) && (Model.UserCanBackFromCancel))
+{
+    <button class="btnModal btn btn-danger btn-sm has-ripple" data-id="@Model.TicketId" data-ticketstatus="@((int)(TicketStatus.Cancel))">
+        <i class="feather mr-2 icon-slash"></i>
+        بازگشت از لغو
+    </button>
+
+
+}
+else
+{
+    if (Model.TicketStatuses == TicketStatus.Pendding)
+    {
+        @if (Model.UserCanCancel)
+        {
+            <button class="btnModal btn btn-danger btn-sm has-ripple" data-id="@Model.TicketId" data-ticketstatus="@((int)(TicketStatus.Cancel))">
+                <i class="feather mr-2 icon-slash"></i>
+                @(EnumHelper<TicketStatus>.GetDisplayValue(TicketStatus.Cancel))
+                درخواست
+            </button>
+        }
+
+    }
+    if ((Model.TicketStatuses == TicketStatus.Submited) && ((Model.UserRole == "Admin")  || (Model.UserCanCancel)))
+    {
+        <button class="btnModal btn btn-danger btn-sm has-ripple" data-id="@Model.TicketId" data-ticketstatus="@((int)(TicketStatus.Cancel))">
+            <i class="feather mr-2 icon-slash"></i>
+            @(EnumHelper<TicketStatus>.GetDisplayValue(TicketStatus.Cancel))
+            درخواست
+        </button>
+    }
+}
+
+
+@if (Model.TicketStatuses == TicketStatus.Closed)
+{
+    <button class="btnModal btn btn-dark btn-sm has-ripple" data-id="@Model.TicketId" data-ticketstatus="@((int)(TicketStatus.Closed))">
+        <i class="feather mr-2 icon-slash"></i>
+        بازگشت از بایگانی
+    </button>
+}
+else
+{
+    if ((Model.UserRole == "Admin") || (Model.LoginUserId == Model.SenderGLUserId))
+    {
+        if (Model.TicketStatuses == TicketStatus.Done)
+        {
+          
+            <button class="btnModal btn btn-secondary btn-sm has-ripple" data-id="@Model.TicketId" data-ticketstatus="@((int)(TicketStatus.Closed))">
+                <i class="feather mr-2 icon-stop-circle"></i>
+                بستن
+            </button>
+        }
+    }
+}
+
+
+
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="myModalLabel">
+                    اخطار
+                    <b class="StatusName"></b>
+                    درخواست
+                </h4>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+
+            </div>
+
+            <form asp-area="User" asp-controller="Tickets" asp-action="SetStatus">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="modal-body">
+                    <h5>
+                        آیا از
+                        <b class="StatusName"></b>
+                        درخواست اطمینان دارید؟
+                    </h5>
+                    <input type="hidden" id="ticketId" name="ticketId" />
+                    <input type="hidden" id="ticketStatus" name="ticketStatus" />
+                    <input type="text" asp-for="TicketMsg" class="form-control"  placeholder="لطفا علت راشرح دهید "/>
+                    <span asp-validation-for="TicketMsg" class="text-danger"></span>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnSubmit" type="submit" class="">بله</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">خیر</button>
+                </div>
+            </form>
+            <!--/modal-body-collapse -->
+            <!--/modal-footer-collapse -->
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+
+
+
+
+
+
+
+
+

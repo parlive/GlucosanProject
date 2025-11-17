@@ -1,0 +1,85 @@
+﻿@model List<Microsoft.AspNetCore.Identity.IdentityRole>
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+<div class="row">
+
+
+    <!--/col-->
+
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="fa fa-align-justify"></i> Bordered Table
+            </div>
+            <div class="card-block">
+                <div class="row">
+                    <a asp-controller="ManageRole" asp-action="AddRole" class="btn btn-primary">Add role</a>
+                </div>
+                @if (!Model.Any())
+                {
+                    <h1>نقش یافت نشد</h1>
+                }
+                else
+                {
+
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>نقش</th>
+                                <th></th>
+                                <th></th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.Count; i++)
+                            {
+                                <tr>
+                                    <td><b>@Model[i].Name</b></td>
+                                    <td>
+                                        <a asp-controller="ManageRole" asp-action="EditRole" asp-route-id="@Model[i].Id"
+                                           class="btn btn-primary">Edit</a>
+                                    </td>
+                                    <td>
+                                        <form asp-controller="ManageRole" asp-action="DeleteRole" method="post" asp-route-id="@Model[i].Id">
+                                            <button type="submit" class="btn btn-danger">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                }
+
+                @*<ul class="pagination">
+                <li class="page-item">
+                    <a class="page-link" href="#">Prev</a>
+                </li>
+                <li class="page-item active">
+                    <a class="page-link" href="#">1</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">2</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">3</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">4</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Next</a>
+                </li>
+            </ul>*@
+            </div>
+        </div>
+    </div>
+    <!--/col-->
+
+</div>
+
+

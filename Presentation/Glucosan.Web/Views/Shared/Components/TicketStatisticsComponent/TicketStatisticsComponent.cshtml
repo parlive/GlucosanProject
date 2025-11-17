@@ -1,0 +1,165 @@
+﻿@model Glucosan.Core.ViewModels.ReportsViewModels.StatisticsViewModel
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<GLUser> UserManager
+
+@{
+    var user = await UserManager.FindByIdAsync(UserManager.GetUserId(User));
+    string IndexType = "";
+    string IndexType_1 = "";
+    string _TicketStatusResult = "";
+    if (User.IsInRole("Admin"))
+    {
+        IndexType = "all";
+    }
+    else
+    {
+        if (User.HasClaim(ClaimStore.UserAccess, TicketControllerClaimValues.TicketInbox))
+            IndexType = "Inbox";
+        else
+            IndexType = "OutBox";
+    }
+
+
+}
+<div class="col-md-12">
+    @if (User.HasClaim(ClaimStore.UserAccess, DashbordControllerClaimValues.DashbordStatistics))
+    {<div class="row">
+            @if (User.HasClaim(ClaimStore.UserAccess, DashbordControllerClaimValues.DashbordStatisticsTickets))
+            {
+                @foreach (var item in Model.TicketStatisticsViewModels)
+                {
+                    int i = ((int)(item.TicketStatuses));
+                    _TicketStatusResult = "TicketStatuses#" + i;
+                    if (i == 6) { _TicketStatusResult = ""; IndexType_1 = IndexType; IndexType = "Archive"; }
+
+                    <div class="col-sm-2">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+
+                                    <div class="col-8">
+                                        <a asp-area="User" asp-controller="Tickets" asp-action="Index" asp-route-id="@IndexType" asp-route-SearchString="@_TicketStatusResult">
+                                            <h4 class="text-@Glucosan.Common.Extensions.TicketHelper.TicketStatusTheme(item.TicketStatuses)">@item.Number</h4>
+                                            <h6 class="text-muted m-b-0"> @(EnumHelper<TicketStatus>.GetDisplayValue(item.TicketStatuses))</h6>
+                                        </a>
+                                    </div>
+                                    <div class="col-4 text-left">
+                                        <i class="feather  @TicketHelper.TicketStatusIcon(item.TicketStatuses) f-28"></i>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="card-footer bg-@TicketHelper.TicketStatusTheme(item.TicketStatuses)">
+                                <div class="row align-items-center">
+                                    <div class="col-9">
+                                        <p class="text-white m-b-0">% @item.Percent</p>
+                                    </div>
+                                    <div class="col-3 text-left">
+                                        <i class="feather icon-trending-up text-white f-16"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <div class="col-sm-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-8">
+                                    <a asp-area="User" asp-controller="Tickets" asp-action="Index" asp-route-id="@IndexType_1" asp-route-SearchString="@_TicketStatusResult">
+                                        <h4 class="text-secondary">@Model.AllTicketNumber</h4>
+                                        <h6 class="text-muted m-b-0"> کل درخواست ها</h6>
+                                    </a>
+                                </div>
+                                <div class="col-4 text-left">
+                                    <i class="feather   icon-message-square f-28"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <div class="row align-items-center">
+                                <div class="col-9">
+                                    <p title="آخرین درخواست" class="text-secondary m-b-0">@Model.LastTicketDate  </p>
+                                </div>
+                                <div class="col-3 text-left">
+                                    <i class="feather icon-clock text-secondary f-16"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            }
+            @if (User.HasClaim(ClaimStore.UserAccess, DashbordControllerClaimValues.DashbordStatisticsRemit))
+            {
+                <div class="col-sm-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-8">
+                                    <a asp-area="User" asp-controller="RemitMasters" asp-action="Index" >
+
+                                        <h4 class="text-c-purple">@Model.RemittanceNumber</h4>
+                                        <h6 class="text-muted m-b-0"> حواله ها</h6>
+                                    </a>
+                                </div>
+                                <div class="col-4 text-left">
+                                    <i class="feather   icon-package f-28"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-dribbble">
+                            <div class="row align-items-center">
+                                <div class="col-9">
+                                    <p class="text-white m-b-0">@Model.LastRemittanceDate  </p>
+                                </div>
+                                <div class="col-3 text-left">
+                                    <i class="feather icon-clock text-white f-16"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            @if (User.HasClaim(ClaimStore.UserAccess, DashbordControllerClaimValues.DashbordStatisticsUsers))
+            {
+                <div class="col-sm-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-8">
+                                    <a asp-area="Admin" asp-controller="ManageUser" asp-action="Index">
+
+                                        <h4 class="text-c-purple">@Model.UserNumber</h4>
+                                        <h6 class="text-muted m-b-0"> کاربران</h6>
+                                    </a>
+                                   
+                                </div>
+                                <div class="col-4 text-left">
+                                    <i class="feather  icon-user-check f-28"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-info">
+                            <div class="row align-items-center">
+                                <div class="col-9">
+                                    <p class="text-white m-b-0">
+                                        @Model.UnitNumber
+                                        واحد
+                                    </p>
+                                </div>
+                                <div class="col-3 text-left">
+                                    <i class="feather icon-users text-white f-16"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    <!--  statustic card end -->
+    }
+
+</div>

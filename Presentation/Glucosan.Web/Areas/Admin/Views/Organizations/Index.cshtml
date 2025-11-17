@@ -1,0 +1,85 @@
+﻿@model IEnumerable<Glucosan.Core.Domain.Organization>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <strong>سازمان </strong>
+                <small>مدیریت سازمان ها</small>
+            </div>
+            <div class="card-body  ">
+                <div class="m-20 ">
+                    <p>
+                        <a class=" btn btn-success" asp-action="Create">ثبت سازمان جدید</a>
+                    </p>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.OrganizationName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Address)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Tellephone)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.AddedDate)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.ModifiedDate)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.IPAddress)
+                                </th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.OrganizationName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Address)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Tellephone)
+                                    </td>
+                                    <td>
+                                        @DateTimeExtensions.ToPersianInterval(item.AddedDate)
+
+                                    </td>
+                                    <td>
+                                        @DateTimeExtensions.ToPersianInterval(item.ModifiedDate)
+
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.IPAddress)
+                                    </td>
+                                    <td>
+                                        <a asp-action="Edit" class="btn btn-outline-warning" asp-route-id="@item.Id">ویرایش</a> |
+                                        <a asp-action="Delete" class="btn btn-outline-danger" asp-route-id="@item.Id">حذف</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+

@@ -1,0 +1,102 @@
+﻿@model Glucosan.Core.Domain.Remittance.RemitMaster
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <!-- [ sample-page ] start -->
+    <div class="col-sm-4">
+        <div class="card">
+
+            <div class="card-header">
+                <h5>ثبت حواله</h5>
+
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <label asp-for="RemittanceTypes" class="control-label"></label>
+                        <select asp-for="RemittanceTypes" class="form-control" asp-items="Html.GetEnumSelectList<Glucosan.Core.Enum.Remittance.RemittanceType>()">
+                            <option></option>
+                        </select>
+                        <span asp-validation-for="RemittanceTypes" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Quantity" class="control-label"></label>
+                        <input asp-for="Quantity" class="form-control" />
+                        <span asp-validation-for="Quantity" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text cursor-pointer" id="date3">انتخاب تاریخ</span>
+                            </div>
+                            <input type="text" id="RemitDate" name="RemitDate" class="form-control"
+                                   placeholder="لطفا یک تاریخ انتخاب کنید"
+                                   aria-label="date3" aria-describedby="date3"
+                                   value="@DateTimeExtensions.ToPersianDate(Model.RemitDate)" />
+
+                            <input type="hidden" id="FARemitDate" name="FARemitDate" class="form-control"
+                                   aria-label="date3" aria-describedby="date3" value="@Model.FARemitDate" />
+                        </div>
+                        </div>
+
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">فایل اکسل</span>
+                            </div>
+                            <div class="custom-file">
+                                <input type="file" name="postedFile" class="custom-file-input">
+                                <label class="custom-file-label" for="inputGroupFile01">انتخاب فایل</label>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <input type="submit" value="ثبت حواله" class="btn btn-primary" />
+                            |
+                            <a asp-action="Index">بازگشت</a>
+
+                        </div>
+</form>
+            </div>
+        </div>
+    </div>
+    <!-- [ sample-page ] end -->
+</div>
+
+
+@section Scripts {
+    <script src="~/css/jquery.md.bootstrap.datetimepicker.js"></script>
+
+    <script type="text/javascript">
+        $('#date3').MdPersianDateTimePicker({
+
+
+            targetTextSelector: '#RemitDate',
+            targetDateSelector: '#FARemitDate',
+            enableTimePicker: false,
+            modalMode: true
+
+
+        });
+    </script>
+    <script>
+        $('#RemittanceTypes').change(function () {
+            var idx = this.selectedIndex;
+            $("select#RemittanceTypes").prop('selectedIndex', idx);
+            if (idx == 1)
+                $('#Quantity').val(" 2 کیلوگرم");
+            else
+                $('#Quantity').val(" 8 کیلوگرم");
+
+        });
+
+    </script>
+
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

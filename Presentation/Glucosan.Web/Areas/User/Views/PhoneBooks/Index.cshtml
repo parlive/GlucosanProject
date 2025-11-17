@@ -1,0 +1,144 @@
+﻿@model PaginatedList<Glucosan.Core.Domain.PhoneBook>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+
+            <div class="card-body">
+                <div class="row">
+                    <div class="col">
+                        <div class=" pull-right">
+                            <form asp-action="Index" method="get">
+                                <div class="form-actions no-color">
+                                    <div class="input-group mb-3">
+
+                                        <input type="text" name="SearchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="جستجو" aria-label="" aria-describedby="basic-addon1">
+                                        <button type="submit" class="btn  btn-icon btn-primary">
+                                            <i class="feather icon-search"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+                        <div class=" pull-right">
+                            <div class="btn-group mb-2 mr-2">
+                                <button class="btn btn-info dropdown-toggle has-ripple" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    مرتب سازی
+                                    <span class="ripple ripple-animate" style="height: 77.2667px; width: 77.2667px; animation-duration: 0.7s; animation-timing-function: linear; background: rgb(255, 255, 255) none repeat scroll 0% 0%; opacity: 0.4; top: -7.80004px; left: -1.78337px;"></span>
+                                    <i class="feather icon-filter"></i>
+                                </button>
+                                <div class="dropdown-menu" style="">
+                                    <a class="dropdown-item" asp-action="Index" asp-route-sortOrder="@ViewData["FNameSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                                        نام
+                                    </a>
+                                    <a class="dropdown-item" asp-action="Index" asp-route-sortOrder="@ViewData["LNameSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                                        نام خانوادگی
+                                    </a>
+                                    <a class="dropdown-item" asp-action="Index" asp-route-sortOrder="@ViewData["TellSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                                        تلفن
+                                    </a>
+                                    <a class="dropdown-item" asp-action="Index" asp-route-sortOrder="@ViewData["FaxSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                                        فکس
+                                    </a>
+                                    <a class="dropdown-item" asp-action="Index" asp-route-sortOrder="@ViewData["MobileSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                                        موبایل
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                 
+                    <div class="col text-left">
+                        <p>
+                            <a class="btn btn-success has-ripple" asp-action="Create"> ثبت تلفن جدید</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    @foreach (var item in Model)
+                    {
+                        <div class="card col-3 m-0 mb-4">
+                            <div class="card-body">
+                                <blockquote class="blockquote mb-0 text-right">
+                                    <strong>
+                                        @Html.DisplayFor(model => item.FirstName)<span> </span>
+                                        @Html.DisplayFor(model => item.LastName)
+                                    </strong>
+                                    <hr />
+                                    <p> @Html.DisplayNameFor(model => item.Phone): @Html.DisplayFor(model => item.Phone)</p>
+                                    <p> @Html.DisplayNameFor(model => item.Mobile):@Html.DisplayFor(model => item.Mobile)</p>
+                                    <p> @Html.DisplayNameFor(model => item.Fax):@Html.DisplayFor(model => item.Fax)</p>
+                                    <footer class="blockquote-footer">
+                                        <small class="text-muted">@Html.DisplayFor(model => item.Address) </small>
+                                    </footer>
+                                </blockquote>
+                            </div>
+                            <div class="card-footer">
+                                <a class="btn btn-warning btn-sm " asp-action="Edit" asp-route-id="@item.Id">ویرایش</a>
+                                <a class="btn btn-danger btn-sm " asp-action="Delete" asp-route-id="@item.Id">حذف</a>
+                            </div>
+                            </div>
+                    }
+                    </div>
+                
+
+                @{ var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+                    var nextDisabled = !Model.HasNextPage ? "disabled" : ""; }
+
+                <nav aria-label="...">
+                    <ul class="pagination">
+                        <li class="page-item @prevDisabled">
+                            <a asp-action="Index"
+                               asp-route-sortOrder="@ViewData["CurrentSort"]"
+                               asp-route-pageNumber="@(Model.PageIndex - 1)"
+                               asp-route-currentFilter="@ViewData["CurrentFilter"]"
+                               class="page-link ">
+                                صفحه قبل
+                            </a>
+                        </li>
+                        @*<li class="page-item">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item active">
+                                <a class="page-link" href="#">
+                                    2
+                                    <span class="sr-only">(current)</span>
+                                </a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">3</a>
+                            </li>*@
+                        <li class="page-item @nextDisabled">
+                            <a asp-action="Index"
+                               asp-route-sortOrder="@ViewData["CurrentSort"]"
+                               asp-route-pageNumber="@(Model.PageIndex + 1)"
+                               asp-route-currentFilter="@ViewData["CurrentFilter"]"
+                               class="page-link">
+                                صفحه بعد
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+
+
+@section Scripts
+{
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

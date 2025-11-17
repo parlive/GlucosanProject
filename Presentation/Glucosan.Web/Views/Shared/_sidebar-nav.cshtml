@@ -1,0 +1,200 @@
+﻿@using Microsoft.AspNetCore.Identity
+
+@inject SignInManager<GLUser> SignInManager
+@inject UserManager<GLUser> UserManager
+
+<nav class="pcoded-navbar menu-light ">
+    <div class="navbar-wrapper  ">
+        <div class="navbar-content scroll-div ">
+
+            <div class="">
+                <div class="main-menu-header">
+                    <img class="img-radius" src="~/images/user/avatar.jpg" alt="User-Profile-Image">
+                    <div class="user-details">
+                        <div id="more-details">@User.Identity.Name <i class="fa fa-caret-down"></i></div>
+                    </div>
+                </div>
+                <div class="collapse" id="nav-user-link">
+                    <ul class="list-unstyled">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="list-group-item">
+                                <a asp-area="Admin" asp-controller="Home" asp-action="Index">
+                                    <i class="feather icon-user m-r-5"></i>
+                                    صفحه شخصی
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="list-group-item">
+                                <a asp-area="User" asp-controller="Home" asp-action="Index">
+                                    <i class="feather icon-user m-r-5"></i>
+                                    صفحه شخصی
+                                </a>
+                            </li>
+                        }
+
+                        <li class="list-group-item">
+                            <a asp-action="ResetPassword" asp-controller="Home" asp-area="User">
+                                <i class="feather icon-settings m-r-5"></i>
+                                تغییر گذرواژه
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <a asp-area="" asp-controller="Account" asp-action="LogOut">
+                                <i class="feather icon-log-out m-r-5"></i>
+                                خروج
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <ul class="nav pcoded-inner-navbar ">
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <li class="nav-item pcoded-menu-caption">
+                        <label>منوی اصلی</label>
+                    </li>
+                    <li class="nav-item">
+                        <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="nav-link ">
+                            <span class="pcoded-micon">
+                                <i class="feather icon-home"></i>
+                            </span><span class="pcoded-mtext">داشبورد</span>
+                        </a>
+                    </li>
+                    <li class="nav-item pcoded-hasmenu">
+                        <a href="#" class="nav-link ">
+                            <span class="pcoded-micon"><i class="feather icon-layout"></i></span>
+                            <span class="pcoded-mtext">اطلاعات پایه</span>
+                        </a>
+                        <ul class="pcoded-submenu">
+                            <li><a asp-area="Admin" asp-controller="Organizations" asp-action="Index"> سازمان</a></li>
+                            <li><a asp-area="Admin" asp-controller="Units" asp-action="Index">واحد</a></li>
+                            <li><a asp-area="Admin" asp-controller="ManageUser" asp-action="Index">کاربران</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item pcoded-hasmenu">
+                        <a href="#" class="nav-link ">
+                            <span class="pcoded-micon"><i class="feather icon-layout"></i></span>
+                            <span class="pcoded-mtext">درخواست ها</span>
+                        </a>
+                        <ul class="pcoded-submenu">
+                            <li><a asp-area="User" asp-controller="Tickets" asp-action="Index" asp-route-id="all"> لیست درخواست ها</a></li>
+                            <li><a asp-area="User" asp-controller="Tickets" asp-action="Index" asp-route-id="allArchive">بایگانی</a></li>
+                            <li><a asp-area="Admin" asp-controller="TicketTypes" asp-action="Index">نوع درخواست</a></li>
+                        </ul>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item pcoded-menu-caption">
+                        <label>منوی اصلی</label>
+                    </li>
+                    <li class="nav-item">
+                        <a asp-area="User" asp-controller="Home" asp-action="Index" class="nav-link ">
+                            <span class="pcoded-micon">
+                                <i class="feather icon-home"></i>
+                            </span><span class="pcoded-mtext">داشبورد</span>
+                        </a>
+                    </li>
+                    @if (User.HasClaim(ClaimStore.UserAccess, TicketControllerClaimValues.TicketIndex))
+                    {
+                        <li class="nav-item pcoded-hasmenu">
+                            <a href="#" class="nav-link ">
+                                <span class="pcoded-micon"><i class="feather icon-layout"></i></span>
+                                <span class="pcoded-mtext">درخواست ها</span>
+                            </a>
+                            <ul class="pcoded-submenu">
+                                @if (User.HasClaim(ClaimStore.UserAccess, TicketControllerClaimValues.TicketCreate))
+                                {
+                                    <li>
+                                        <a asp-area="User" asp-controller="Tickets" asp-action="Create">
+                                            درخواست جدید
+                                        </a>
+                                    </li>
+                                }
+
+                                @if (User.HasClaim(ClaimStore.UserAccess, TicketControllerClaimValues.TicketInbox))
+                                {
+                                    <li>
+                                        <a asp-area="User" asp-controller="Tickets" asp-action="Index" asp-route-id="Inbox">
+                                            صندوق ورودی
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.HasClaim(ClaimStore.UserAccess, TicketControllerClaimValues.TicketMyAnswers))
+                                {
+                                    <li>
+                                        <a asp-area="User" asp-controller="Tickets" asp-action="Index" asp-route-id="MyAnswers">
+                                            پاسخ های من
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.HasClaim(ClaimStore.UserAccess, TicketControllerClaimValues.TicketOutBox))
+                                {
+                                    <li>
+                                        <a asp-area="User" asp-controller="Tickets" asp-action="Index" asp-route-id="OutBox">
+                                            کارتابل من
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.HasClaim(ClaimStore.UserAccess, TicketControllerClaimValues.TicketArchive))
+                                {
+                                    <li>
+                                        <a asp-area="User" asp-controller="Tickets" asp-action="Index" asp-route-id="Archive">
+                                            بایگانی
+                                        </a>
+                                    </li>
+                                }
+
+                            </ul>
+                        </li>
+                    }
+
+                }
+                @if (User.HasClaim(ClaimStore.UserAccess, PhoneBookControllerClaimValues.PhoneBookIndex))
+                {
+                    <li class="nav-item">
+                        <a asp-area="User" asp-controller="PhoneBooks" asp-action="Index" class="nav-link ">
+                            <span class="pcoded-micon">
+                                <i class="feather icon-phone"></i>
+                            </span><span class="pcoded-mtext">دفترچه تلفن</span>
+                        </a>
+                    </li>
+                }
+
+                @if (User.HasClaim(ClaimStore.UserAccess, RemitControllerClaimValues.RemitIndex))
+                {
+
+                    <li class="nav-item">
+                        <a asp-area="User" asp-controller="RemitMasters" asp-action="Index" class="nav-link ">
+                            <span class="pcoded-micon">
+                                <i class="feather icon-file-text"></i>
+                            </span><span class="pcoded-mtext"> حواله ها</span>
+                        </a>
+                    </li>
+
+                }
+
+                @if (User.HasClaim(ClaimStore.UserAccess, BascoolControllerClaimValues.Bascool))
+                {
+
+                    <li class="nav-item">
+                        <a asp-area="User" asp-controller="Bascools" asp-action="Index" class="nav-link ">
+                            <span class="pcoded-micon">
+                                <i class="feather icon-file-text"></i>
+                            </span><span class="pcoded-mtext"> باسکول</span>
+                        </a>
+                    </li>
+
+                }
+            </ul>
+
+
+
+        </div>
+    </div>
+</nav>

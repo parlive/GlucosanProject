@@ -1,0 +1,40 @@
+﻿@model Glucosan.Core.ViewModels.AccountViewModels.LoginViewModel
+
+<div class="card">
+    <div class="row align-items-center text-center">
+        <div class="col-md-12">
+            <div class="card-body">
+
+                <img src="~/images/welcome.png" alt="" class="img-fluid mb-4">
+                <h4 class="mb-3 f-w-400">سیستم ارسال در خواست </h4>
+                <p class="text-muted">ورود به سیستم</p>
+
+                <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["returnUrl"]" method="post">
+
+
+
+                    <div class="form-group mb-4">
+                        <label class="floating-label" asp-for="UserName"></label>
+                        <input asp-for="UserName" class="form-control" placeholder="">
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+
+                    </div>
+                    <div class="form-group mb-4">
+                        <label class="floating-label" asp-for="Password"></label>
+                        <input type="password" asp-for="Password" class="form-control" placeholder="">
+                        <span asp-validation-for="Password" class="text-danger"></span>
+
+                    </div>
+
+                    <div class="custom-control custom-checkbox text-left mb-4 mt-2">
+                        <input type="checkbox" class="custom-control-input" id="customCheck1">
+                        <label class="custom-control-label" for="customCheck1" asp-for="RememberMe"></label>
+                    </div>
+                    <button type="submit" class="btn btn-block btn-primary mb-4">ورود به سیستم</button>
+                    @*<p class="mb-2 text-muted">Forgot password? <a href="auth-reset-password.html" class="f-w-400">Reset</a></p>
+                        <p class="mb-0 text-muted">Don’t have an account? <a href="auth-signup.html" class="f-w-400">Signup</a></p>*@
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

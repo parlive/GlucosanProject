@@ -1,0 +1,58 @@
+﻿@model Glucosan.Core.ViewModels.ManageUserViewModels.EditUserAccessViewModel
+
+
+<div class="row">
+    <div class="col-sm-5">
+        <div class="card">
+            <div class="card-header">
+                <strong> کاربران </strong>
+                <small>مدیریت دسترسی ها </small>
+                <div class="pull-left">
+                    <input value="" type="checkbox" onClick="toggle(this);" checked />
+                    <label>
+                        همه موارد
+                    </label>
+
+                </div>
+
+            </div>
+            <div class="card-body  ">
+                <div class="m-20 ">
+                    <form asp-controller="DynamicRole" asp-action="EditUserAccess" method="post">
+                        <div asp-validation-summary="ModelOnly"></div>
+                        <br />
+                        <h2>نام کاربری : @Model.UserName</h2>
+                        <br />
+
+                        @for (int i = 0; i < Model.UserClaimValues.Count; i++)
+                        {
+                            <div class="form-group">
+                                <input asp-for="UserClaimValues[i].IsSelected"  />
+                                <input type="hidden" readonly="readonly" asp-for="UserClaimValues[i].ClaimValue" />
+                                <label asp-for="UserClaimValues[i].IsSelected">
+                                    @Model.UserClaimValues[i].ClaimValuePersian
+                                </label>
+                            </div>
+                        }
+
+                        <input hidden="" asp-for="UserId" />
+                        <button class="btn btn-primary" type="submit">ذخیره</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<script language="JavaScript">
+    function toggle(source) {
+        var checkboxes = document.querySelectorAll('input');
+        for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i] != source)
+                checkboxes[i].checked = source.checked;
+        }
+    }
+</script>
